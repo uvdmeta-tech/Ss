@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100817">
+<title>A Little World for Ashi 💜</title>
+<style>
+:root{--cream:#fff1fa;--rose:#f4c0df;--gold:#ecd29b;--lilac:#d8b9ff;--muted:#e4cce5}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#100817;color:var(--cream);font-family:Georgia,"Times New Roman",serif}
+body{position:relative;isolation:isolate;min-height:100svh;overflow-x:hidden}
+/* Keep the video inside the page stacking context, above the body background. */
+#bgVideo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.78;pointer-events:none;background:#100817}
+body:before{content:"";position:fixed;inset:0;z-index:1;background:linear-gradient(145deg,#10061755,#17091f66 48%,#09050e77);pointer-events:none}
+body:after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.18;background-image:radial-gradient(#f6d9f0 0.55px,transparent .7px);background-size:7px 7px}
+#bgPlay{position:fixed;right:12px;bottom:16px;z-index:10;border:1px solid #f4d1eb;border-radius:99px;padding:11px 15px;background:#281333dd;color:#fff;font:12px Arial,sans-serif;box-shadow:0 0 18px #d68bd755;cursor:pointer}
+#bgPlay[hidden]{display:none}
+#petals{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:6}
+.petal{position:absolute;top:-35px;color:#f2c2e5;opacity:.72;text-shadow:0 0 13px #ef9cdb;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(500deg)}}
+.shell{position:relative;z-index:3;min-height:100svh;display:grid;place-items:center;padding:16px 12px 24px}
+.card{width:min(100%,590px);min-height:min(830px,calc(100svh - 32px));position:relative;overflow:hidden;display:flex;flex-direction:column;border:1px solid #f0c9e68a;border-radius:30px;background:linear-gradient(145deg,rgba(48,23,60,.42),rgba(17,9,28,.55) 55%,rgba(45,19,52,.46));box-shadow:0 25px 90px #000a,0 0 45px #d68be733;backdrop-filter:blur(9px)}
+.card:before{content:"";position:absolute;inset:8px;border:1px solid #f2d9ec55;border-radius:23px;pointer-events:none;z-index:0}
+.card:after{content:"";position:absolute;inset:14px;border:1px dashed #d9b5df30;border-radius:18px;pointer-events:none;z-index:0}
+.corner{position:absolute;z-index:2;font-size:30px;filter:drop-shadow(0 0 9px #f0b9e8);opacity:.88;pointer-events:none}
+.c1{top:48px;left:17px;transform:rotate(-12deg)}.c2{top:48px;right:17px;transform:scaleX(-1) rotate(-12deg)}.c3{bottom:70px;left:16px;transform:rotate(12deg)}.c4{bottom:70px;right:16px;transform:scaleX(-1) rotate(12deg)}
+.topline{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:22px 28px 0;color:#f0d5ed;font:10px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
+.counter{color:#eacde9;font-size:11px}
+.pages{position:relative;z-index:1;flex:1;display:flex}
+.page{display:none;width:100%;min-height:590px;padding:46px 32px 28px;text-align:center;flex-direction:column;align-items:center;justify-content:center;animation:pageIn .8s cubic-bezier(.2,.75,.25,1) both}
+.page.active{display:flex}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px) rotateY(-5deg);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+.eyebrow{font:10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:17px;text-shadow:0 0 12px #e8ca91}
+h1,h2{font-weight:normal;line-height:1.13;margin:0 0 17px;color:#ffebf8;text-shadow:0 0 7px #fff5,0 0 18px #eea8e9,0 0 32px #b76ed6}
+h1{font-size:clamp(38px,9vw,57px)}h2{font-size:clamp(29px,7.4vw,43px)}
+p{font-size:17px;line-height:1.8;color:#fff0f8;max-width:455px;margin:9px 0;text-shadow:0 1px 9px #f4c3ed2b}
+.small{font:13px/1.75 Arial,sans-serif;color:#e9d4e8}
+.flower{font-size:43px;margin:7px 0 17px;filter:drop-shadow(0 0 14px #efb4ed)}
+.ornament{color:#edc3e5;letter-spacing:8px;margin:13px 0;font-size:17px;text-shadow:0 0 12px #f5b7e8}
+.quote{max-width:450px;border-top:1px solid #e8bde477;border-bottom:1px solid #e8bde477;padding:18px 10px;margin:20px 0;color:#ffe0f1;font-size:20px;line-height:1.58;font-style:italic;text-shadow:0 0 13px #e8a9e755}
+.pill{display:inline-block;border:1px solid #e5bde5b8;border-radius:99px;padding:10px 17px;margin-top:15px;color:#fbe2f4;font:11px Arial,sans-serif;letter-spacing:1px;background:#ffffff0c;box-shadow:0 0 18px #d28bd733}
+.controls{position:relative;z-index:4;display:flex;justify-content:center;align-items:center;gap:12px;padding:12px 20px 25px}
+.next{min-width:220px;padding:15px 22px;border:1px solid #f4d1eb;border-radius:99px;background:linear-gradient(135deg,#b477b5,#744b88 55%,#583666);color:#fff8fe;font:13px Arial,sans-serif;letter-spacing:.5px;box-shadow:0 8px 24px #0006,0 0 20px #d68bd755;cursor:pointer;animation:buttonGlow 2.8s ease-in-out infinite}
+@keyframes buttonGlow{50%{box-shadow:0 8px 26px #0007,0 0 27px #f0b5e8a8}}
+.next:active{transform:scale(.97)}
+.back{border:1px solid #dcb8dc66;background:#ffffff09;border-radius:99px;color:#f0d8ed;padding:12px 15px;font:12px Arial,sans-serif;cursor:pointer}
+button:focus-visible{outline:2px solid white;outline-offset:4px}
+.video-wrap{width:min(100%,385px);padding:7px;margin:13px auto 7px;border-radius:23px;background:linear-gradient(135deg,#f4d0e9,#a77abb,#f0d8a8);box-shadow:0 13px 35px #0008,0 0 28px #df9cdb77}
+#ashiVideo{display:block;width:100%;max-height:46svh;aspect-ratio:4/5;object-fit:contain;background:#08050b;border-radius:17px}
+.final-sign{font-size:25px;font-style:italic;color:#f6cbe9;margin-top:18px;text-shadow:0 0 17px #efb0e9}
+.heart{font-size:35px;animation:pulse 1.5s ease-in-out infinite;text-shadow:0 0 18px #ef9edb}
+@keyframes pulse{50%{transform:scale(1.16)}}
+@media(max-height:730px){.card{min-height:calc(100svh - 24px)}.page{min-height:500px;padding-top:32px}p{font-size:15px}.flower{font-size:34px}.corner{font-size:23px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<!-- Muted, looping background video remains behind every page. -->
+<video id="bgVideo" autoplay muted loop playsinline webkit-playsinline preload="auto">
+  <source src="./seepins-1797704639379.mp4" type="video/mp4">
+</video>
+<button id="bgPlay" type="button" aria-label="Play background video">▶ Play background</button>
+<div id="petals" aria-hidden="true"></div>
+
+<main class="shell">
+<section class="card" aria-label="A little romantic fairytale for Ashi">
+  <div class="corner c1">🐈‍⬛</div><div class="corner c2">🌷</div>
+  <div class="corner c3">💜</div><div class="corner c4">🐈</div>
+  <div class="topline"><span>For my little lily</span><span class="counter" id="counter">01 / 08</span></div>
+
+  <div class="pages">
+    <section class="page active">
+      <div class="eyebrow">A little garden made of words</div>
+      <div class="flower">🌷</div>
+      <h1>For My Little<br>Lily, Ashi</h1>
+      <div class="ornament">✦ ❀ ✦</div>
+      <p>I wanted to make you a little place filled with the things I sometimes don't know how to say properly.</p>
+      <p class="small">So here are a few words from me, with all the warmth I hope you can feel between every line. 💜</p>
+      <span class="pill">A little fairytale from uv</span>
+    </section>
+
+    <section class="page">
+      <div class="eyebrow">A thought I wanted you to keep</div>
+      <div class="flower">🦋</div>
+      <h2>You are a lovely kind of magic.</h2>
+      <p>I really like the little things that make you you — your expressions, your laugh, the way your hair falls over your face, and how your playful side suddenly appears.</p>
+      <p>Even when you don't notice it, there's something so lovely about the way you bring your own light into a moment.</p>
+      <div class="quote">If I could save one little picture of happiness, I think it would be your smile on a day when you're genuinely happy.</div>
+    </section>
+
+    <section class="page">
+      <div class="eyebrow">A little bird, a little wish</div>
+      <div class="flower">🐦</div>
+      <h2>My favourite little bird.</h2>
+      <p>Sometimes you remind me of a little bird I love most — not because you're fragile, but because there's something so special about a soul that carries its own music wherever it goes.</p>
+      <p>I hope your days have wide, beautiful skies; I hope you always have a safe branch to rest on; and I hope nothing ever makes you feel you must fold your wings to be accepted.</p>
+      <div class="quote">Keep flying towards the things that make your heart sing, little bird. The sky was never meant to make you smaller.</div>
+    </section>
+
+    <section class="page">
+      <div class="eyebrow">For every kind of day</div>
+      <div class="flower">☁️🌷</div>
+      <h2>A gentle reminder, Ashi.</h2>
+      <p>On busy days, please remember to drink water and take a little pause. On tiring days, give yourself permission to rest. And on the days when things don't go as planned, please don't be unkind to yourself.</p>
+      <p>You don't have to be cheerful every second, and you don't have to get everything right to be appreciated.</p>
+      <div class="quote">I hope you speak to yourself gently, especially on the days when you need it most.</div>
+      <p class="small">Your feelings matter too. Please don't forget to look after the girl who looks after so many things.</p>
+    </section>
+
+    <section class="page">
+      <div class="eyebrow">A little keepsake for you</div>
+      <h2>A moment I saved for you…</h2>
+      <p class="small">I wanted this to have a little place in your garden. Take your time, press play, and enjoy it. I hope it brings you a smile. 💗</p>
+      <div class="video-wrap">
+        <video id="ashiVideo" controls playsinline preload="metadata">
+          <source src="1000042624.mp4" type="video/mp4">
+          Your browser does not support this video.
+        </video>
+      </div>
+      <p class="small">Your video, just as you sent it, with its original sound.</p>
+    </section>
+
+    <section class="page">
+      <div class="eyebrow">A page full of warm wishes</div>
+      <div class="flower">🌙</div>
+      <h2>May life be gentle with you.</h2>
+      <p>May your mornings bring a little hope, your afternoons bring reasons to laugh, and your nights bring the kind of peace that lets your heart rest.</p>
+      <p>May the things you work for come closer. May you feel proud of the effort you put in, even when the result takes a little longer to arrive.</p>
+      <div class="quote">You deserve days that feel like sunshine through a window, and quiet nights where your heart can finally breathe.</div>
+    </section>
+
+    <section class="page">
+      <div class="eyebrow">One more thing, my princess</div>
+      <div class="flower">👑💜</div>
+      <h2>You deserve the softest things.</h2>
+      <p>Flowers that make you smile. Songs that feel like sunshine. People who listen carefully. Little surprises that find you on ordinary days.</p>
+      <p>And I hope you never feel you must change the lovely parts of yourself to fit anyone's idea of perfect. I like your own way of being — your humour, your kindness, your expressions, all of it.</p>
+      <div class="quote">I hope you never forget how lovely you are, even on the days when you can't quite see it yourself.</div>
+    </section>
+
+    <section class="page">
+      <div class="eyebrow">The last page, with all my warmth</div>
+      <div class="flower">🌷🦋🌷</div>
+      <h2>My little lily,</h2>
+      <p>I don't know if these words are enough to tell you how much I appreciate the person you are. But I hope you can feel that I mean every one of them.</p>
+      <p>I want to keep learning how to understand you better, cheer for your little victories, be gentle with your difficult days, and remind you that you never need to pretend to be someone else around me.</p>
+      <div class="quote">If I could leave one wish beside your pillow, it would be this: may you always feel as cherished as a little bird beneath a golden morning sky.</div>
+      <div class="heart">♡</div>
+      <div class="final-sign">With a smile, — uv</div>
+    </section>
+  </div>
+
+  <div class="controls">
+    <button class="back" id="backBtn" type="button" hidden>← Previous page</button>
+    <button class="next" id="nextBtn" type="button">Tap here to open your page ✧</button>
+  </div>
+</section>
+</main>
+
+<script>
+const pages=[...document.querySelectorAll('.page')];
+const next=document.getElementById('nextBtn');
+const back=document.getElementById('backBtn');
+const counter=document.getElementById('counter');
+const video=document.getElementById('ashiVideo');
+let current=0;
+
+function showPage(n){
+  if(n<0||n>=pages.length)return;
+  if(current===4&&n!==4)video.pause();
+  pages[current].classList.remove('active');
+  current=n;
+  pages[current].classList.remove('active');
+  void pages[current].offsetWidth;
+  pages[current].classList.add('active');
+  counter.textContent=String(current+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0');
+  back.hidden=current===0;
+  next.textContent=current===pages.length-1?'Read from the beginning ♡':'Tap here to turn the page ✧';
+}
+next.addEventListener('click',()=>showPage(current===pages.length-1?0:current+1));
+back.addEventListener('click',()=>showPage(current-1));
+
+// Muted inline autoplay is allowed by most mobile browsers. Retry on the first tap
+// in case the browser delays playback until there is a user gesture.
+const bg=document.getElementById('bgVideo');
+bg.muted=true;
+bg.defaultMuted=true;
+bg.playsInline=true;
+const startBg=()=>{if(bg.paused)bg.play().catch(()=>{});};
+document.addEventListener('pointerdown',startBg,{once:true,passive:true});
+bg.play().catch(()=>{});
+
+// Floating petals and tiny hearts.
+const symbols=['✿','❀','♡','✧'];
+const layer=document.getElementById('petals');
+for(let i=0;i<24;i++){
+  const s=document.createElement('span');
+  s.className='petal';
+  s.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  s.style.left=Math.random()*100+'%';
+  s.style.animationDuration=(10+Math.random()*14)+'s';
+  s.style.animationDelay=(-Math.random()*20)+'s';
+  s.style.fontSize=(10+Math.random()*14)+'px';
+  s.style.setProperty('--drift',(Math.random()*110-55)+'px');
+  layer.appendChild(s);
+}
+</script>
+</body>
+</html>
